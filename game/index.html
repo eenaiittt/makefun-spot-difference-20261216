@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Atlas — 144 Spot-the-Difference Scenes</title>
+<meta name="description" content="Twin Atlas: 144 procedurally painted spot-the-difference scenes across 24 worlds, 1,368 hidden differences, a daily challenge, an endless chain and a collectible album.">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #141b3d;
+  }
+  body {
+    display: grid;
+    place-items: center;
+  }
+  #game {
+    width: min(100vw, calc(100vh * 1.6));
+    aspect-ratio: 8 / 5;
+    display: block;
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"
+  aria-label="Twin Atlas spot the difference game: two near-identical pictures side by side; click a difference in either picture to mark it found"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript><p style="color:#fff;font-family:sans-serif">Twin Atlas needs JavaScript: every one of its 144 scenes is painted procedurally in your browser.</p></noscript>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
